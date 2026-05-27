@@ -1,0 +1,8 @@
+﻿__pycache__/
+*.pyc
+*.pyo
+data/roles/*
+!data/roles/.gitkeep
+!data/README.txt
+*.log
+tools/*.zip

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>角色扮演插件 — 使用说明</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:system-ui,sans-serif;background:#0f0f1a;color:#e0e0e0;min-height:100vh;display:flex;justify-content:center;padding:40px 20px}
+.card{background:#1a1a2e;border-radius:16px;border:1px solid #2a2a4a;padding:32px;max-width:680px;width:100%}
+.card h1{font-size:22px;color:#e94560;margin-bottom:8px}
+.card .sub{font-size:13px;color:#888;margin-bottom:28px}
+.section{margin-bottom:24px}
+.section h2{font-size:15px;color:#c0c0e0;margin-bottom:10px;border-bottom:1px solid #2a2a4a;padding-bottom:6px}
+.section p,.section li{font-size:13px;line-height:1.7;color:#aaa}
+.section code{background:#0f0f1a;padding:2px 6px;border-radius:4px;font-size:12px;color:#ffab40}
+.section ul{padding-left:18px}
+.section a{color:#e94560}
+.note{background:rgba(255,171,64,.08);border-left:3px solid #ffab40;padding:12px 16px;border-radius:0 8px 8px 0;font-size:12px;color:#ccc;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>🎭 角色扮演插件</h1>
+<div class="sub">astrbot_plugin_roleplay v1.2.1 — AGPL-3.0 Licensed</div>
+
+<div class="section">
+<h2>📥 安装角色 (导入 ZIP)</h2>
+<p>把角色 ZIP 放到桌面，然后在 QQ 中向 Bot 发送：</p>
+<ul>
+<li><code>/role import</code> — 列出桌面上所有 ZIP</li>
+<li><code>/role import 角色名</code> — 导入指定角色</li>
+</ul>
+<p>导入后使用 <code>/role switch 角色名</code> 激活。</p>
+<div class="note">💡 Windows → 桌面是 <code>C:\Users\你的用户名\Desktop\</code><br>Linux → 桌面是 <code>~/Desktop/</code>（没有则用 <code>/tmp/</code>）</div>
+</div>
+
+<div class="section">
+<h2>📤 导出角色</h2>
+<p>在 QQ 中向 Bot 发送：</p>
+<ul>
+<li><code>/role export</code> — 导出当前激活角色到桌面</li>
+</ul>
+<p>只打包 config.yaml + audio/ + images/，聊天记录、用户数据绝不导出。</p>
+</div>
+
+<div class="section">
+<h2>🔄 从服务器同步角色更新</h2>
+<p>在 QQ 中向 Bot 发送以下命令：</p>
+<ul>
+<li><code>/role ping</code> — 测试服务器连通性</li>
+<li><code>/role preview</code> — 预览服务器上的音频/图片列表（不下载）</li>
+<li><code>/role preview audio</code> — 仅预览音频</li>
+<li><code>/role preview images</code> — 仅预览图片</li>
+<li><code>/role update</code> — 下载更新的音频+图片（按大小对比，只拉变化的）</li>
+<li><code>/role update audio</code> — 仅同步音频</li>
+<li><code>/role update images</code> — 仅同步图片</li>
+<li><code>/role update status</code> — 本地与远程版本对比</li>
+</ul>
+<p>自动按文件大小对比，只下载变化的资源。角色名自动 URL 编码，中文没问题。</p>
+<p>如果返回"服务器返回HTML"→ 检查服务器端 Nginx/Caddy 是否把 <code>/api/</code> 代理到了 Flask。</p>
+</div>
+
+<div class="section">
+<h2>📤 上传音频/图片到服务器</h2>
+
+<p><strong>方式一 — 一键推送（推荐）：</strong></p>
+<ul>
+<li><code>/role push</code> — 打包本地全部音频+图片 → ZIP → 上传 → 进入审核队列</li>
+</ul>
+<p>一行命令搞定。管理员在后台审核 ZIP 内容后选择上架文件，拒绝恶意文件。</p>
+
+<p style="margin-top:8px"><strong>方式二 — 单个上传：</strong></p>
+<ul>
+<li><code>/role upload audio expressions/喵.mp3</code></li>
+<li><code>/role upload image mahiro_01.png</code></li>
+</ul>
+<p>路径相对于角色的 <code>audio/</code> 或 <code>images/</code> 目录。</p>
+</div>
+
+<div class="section">
+<h2>📡 配置可信任服务器</h2>
+<p>在 AstrBot WebUI → 插件设置 → 角色扮演 中填写：</p>
+<ul>
+<li><code>trusted_server_url</code>：服务器地址，如 <code>https://kunxun.top</code></li>
+<li><code>trusted_server_token</code>：留空即可 (设备指纹自动认证)</li>
+</ul>
+<p>💡 <strong>创建/管理角色 → <a href="https://kunxun.top" target="_blank">kunxun.top</a></strong></p>
+</div>
+
+<div class="section">
+<h2>📋 其他管理页面</h2>
+<ul>
+<li>角色商店：<a href="http://localhost:6185/api/plug/roleplay/shop" target="_blank">/api/plug/roleplay/shop</a></li>
+<li>记忆管理：<a href="http://localhost:6185/api/plug/roleplay/memory_view" target="_blank">/api/plug/roleplay/memory_view</a></li>
+<li>特殊日期：<a href="http://localhost:6185/api/plug/roleplay/special_dates" target="_blank">/api/plug/roleplay/special_dates</a></li>
+<li>管理中心：<a href="http://localhost:6185/api/plug/roleplay/dashboard" target="_blank">/api/plug/roleplay/dashboard</a></li>
+</ul>
+</div>
+</div>
+</body>
+</html>
